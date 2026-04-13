@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>BrightSpeak</title>
+    <meta charset="UTF-8" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <p id="title">BrightSpeak</p>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="sounds">Sounds</button>
+      <button class="tab" data-tab="builder">Sentence Builder</button>
+    </nav>
+
+    <section id="sounds" class="panel active">
+      <div class="panel-grid">
+        <section class="panel-card panel-card-wide">
+          <p class="section-heading">Quick Phrases</p>
+          <div id="interactive-buttons"></div>
+        </section>
+
+        <section class="panel-card panel-card-wide">
+          <p class="section-heading">Create Phrase From Image</p>
+          <form id="upload-form">
+            <input
+              id="image-input"
+              type="file"
+              accept="image/*"
+              capture="environment"
+            />
+            <button type="submit">Create phrase button</button>
+          </form>
+          <p id="status"></p>
+          <p id="phrase-preview" hidden></p>
+          <div class="action-stack">
+            <button id="customPhraseBtn">Create custom phrase from text</button>
+            <button id="clearStorageBtn">Delete custom phrases</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="builder" class="panel">
+      <div class="sentence-area">
+        <p class="sentence-label">Your sentence</p>
+        <div id="strip" class="sentence-strip empty"></div>
+      </div>
+      <div class="builder-controls">
+        <button id="btn-undo">Undo</button>
+        <button id="btn-speak">Speak it</button>
+        <button id="btn-clear">Clear</button>
+      </div>
+      <div class="builder-sections">
+        <section class="builder-category">
+          <div class="phrase-section-label">Core Words</div>
+          <div id="phrase-btns"></div>
+        </section>
+
+        <section class="builder-category">
+          <div class="phrase-section-label">Actions</div>
+          <div id="action-btns"></div>
+        </section>
+
+        <section class="builder-category">
+          <div class="phrase-section-label">Feelings</div>
+          <div id="feeling-btns"></div>
+        </section>
+
+        <section class="builder-category">
+          <div class="phrase-section-label">Custom Phrases</div>
+          <div id="custom-btns"></div>
+        </section>
+      </div>
+
+      <div class="transition-box">
+        <div class="transition-box-label">Transition words</div>
+        <div id="transition-btns"></div>
+      </div>
+    </section>
+
+    <script defer src="./index.mjs" type="module"></script>
+  </body>
+</html>

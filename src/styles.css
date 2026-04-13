@@ -1,0 +1,400 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #f8f3ea;
+  --paper: #fffdf9;
+  --paper-strong: #fff;
+  --ink: #2c3550;
+  --muted: #6f7890;
+  --accent: #bd5f4c;
+  --accent-soft: #f6d7c8;
+  --accent-pale: #fdeee6;
+  --line: #e7d9cf;
+  --highlight: #6a8f7a;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background:
+    radial-gradient(circle at top, rgba(246, 215, 200, 0.65), transparent 32%),
+    linear-gradient(180deg, #fcf8f2 0%, var(--bg) 100%);
+  color: var(--ink);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  padding: 32px 16px 48px;
+}
+
+#title {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  width: min(100%, 880px);
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 8px;
+  background: rgba(255, 253, 249, 0.78);
+  border: 1px solid rgba(231, 217, 207, 0.9);
+  border-radius: 999px;
+  backdrop-filter: blur(10px);
+}
+
+.tab {
+  flex: 1;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 12px 18px;
+  color: var(--muted);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.tab:hover:not(.active) {
+  color: var(--ink);
+  background: rgba(253, 238, 230, 0.9);
+}
+
+.tab.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.panel {
+  display: none;
+  width: min(100%, 880px);
+}
+
+.panel.active {
+  display: block;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+.panel-card {
+  background: rgba(255, 253, 249, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  padding: 22px;
+  box-shadow: 0 18px 45px rgba(72, 56, 44, 0.08);
+}
+
+.panel-card-wide {
+  grid-column: 1 / -1;
+}
+
+.section-heading,
+.sentence-label,
+.phrase-section-label,
+.transition-box-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.section-heading,
+.sentence-label,
+.phrase-section-label {
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+
+#interactive-buttons,
+#phrase-btns,
+#action-btns,
+#feeling-btns,
+#custom-btns,
+#transition-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+button {
+  font: inherit;
+}
+
+#interactive-buttons button,
+#phrase-btns button,
+#action-btns button,
+#feeling-btns button,
+#custom-btns button,
+#transition-btns button,
+#upload-form button,
+.action-stack button,
+.builder-controls button {
+  min-height: 46px;
+  padding: 11px 18px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  font-size: 0.96rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease,
+    border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+#interactive-buttons button,
+#phrase-btns button,
+#action-btns button,
+#feeling-btns button,
+#custom-btns button {
+  background: var(--paper-strong);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+#interactive-buttons button:hover,
+#phrase-btns button:hover,
+#action-btns button:hover,
+#feeling-btns button:hover,
+#custom-btns button:hover,
+#transition-btns button:hover,
+#upload-form button:hover,
+.action-stack button:hover,
+.builder-controls button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+#interactive-buttons button:hover,
+#phrase-btns button:hover,
+#action-btns button:hover,
+#feeling-btns button:hover,
+#custom-btns button:hover {
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(189, 95, 76, 0.16);
+}
+
+#upload-form {
+  display: grid;
+  gap: 12px;
+}
+
+input[type="file"] {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--paper-strong);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+#upload-form button,
+#sendBtn,
+#btn-speak {
+  background: var(--ink);
+  color: #fff;
+}
+
+#upload-form button:hover,
+#sendBtn:hover,
+#btn-speak:hover:not(:disabled) {
+  background: #41506e;
+}
+
+#customPhraseBtn {
+  background: var(--accent-pale);
+  color: var(--accent);
+  border-color: #f0cdbd;
+}
+
+#customPhraseBtn:hover {
+  background: var(--accent-soft);
+}
+
+#clearStorageBtn,
+#btn-clear,
+#btn-undo {
+  background: var(--paper-strong);
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+#status {
+  min-height: 24px;
+  margin-top: 12px;
+  color: var(--highlight);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+#phrase-preview {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #f7f2eb;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.action-stack {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.sentence-area,
+.builder-controls,
+.builder-sections,
+.transition-box {
+  width: min(100%, 880px);
+}
+
+.sentence-area {
+  margin-bottom: 16px;
+}
+
+.builder-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.builder-category {
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(255, 253, 249, 0.92);
+  border: 1px solid var(--line);
+}
+
+.sentence-strip {
+  min-height: 74px;
+  background: rgba(255, 253, 249, 0.95);
+  border: 2px dashed #d7c3b7;
+  border-radius: 20px;
+  padding: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.sentence-strip.empty::after {
+  content: "Tap phrases below to build a sentence...";
+  color: #9b94a8;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+.block {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--accent-pale);
+  border: 1px solid #efc7b8;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+  animation: popIn 0.15s ease;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.block-remove {
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  font-size: 0.92rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.builder-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+#btn-speak {
+  flex: 1;
+}
+
+#btn-speak:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.transition-box {
+  margin-top: 10px;
+  padding: 18px;
+  border-radius: 22px;
+  background: rgba(255, 253, 249, 0.95);
+  border: 1px solid var(--line);
+}
+
+.transition-box-label {
+  color: var(--highlight);
+  margin-bottom: 12px;
+}
+
+#transition-btns button {
+  background: #f3f7f4;
+  color: #466352;
+  border-color: #c7d6cb;
+}
+
+@media (max-width: 760px) {
+  body {
+    padding: 24px 12px 36px;
+  }
+
+  .tabs,
+  .panel,
+  .sentence-area,
+  .builder-controls,
+  .builder-sections,
+  .transition-box {
+    width: 100%;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-sections {
+    grid-template-columns: 1fr;
+  }
+
+  .builder-controls {
+    flex-direction: column;
+  }
+
+  .tab {
+    padding: 12px 10px;
+  }
+}

@@ -1,0 +1,13 @@
+.parcel-cache/
+dist/
+node_modules/
+uploads/
+standalone_output/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+.DS_Store
+Thumbs.db
