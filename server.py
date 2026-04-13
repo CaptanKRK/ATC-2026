@@ -35,12 +35,12 @@ REPO_ID = "NRtred/yolo11n_object365"
 MODEL_FILENAME = "yolo11n_object365.pt"
 GEMINI_API_KEY = os.getenv(
     "GEMINI_API_KEY",
-    "AIzaSyB_GURHXYMISNU7j6Ea9wGizeNu2icATXc",
+    "",
 )
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemma-3-27b-it")
 CAMB_API_KEY = os.getenv(
     "CAMB_API_KEY",
-    "38537336-760a-4648-bd24-de4d91696425",
+    "",
 )
 CAMB_LANGUAGE = "en-us"
 CAMB_VOICE_ID = 147320

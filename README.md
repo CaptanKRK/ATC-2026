@@ -115,6 +115,8 @@ Optional:
 
 ### 4. Start the app
 
+Optional: copy values from `.env.example` into your own local environment before starting the backend.
+
 ```bash
 npm start
 ```
@@ -158,7 +160,7 @@ npm run build
 - `GEMINI_MODEL`
 - `CAMB_API_KEY`
 
-If those variables are not set, the current code falls back to hardcoded defaults in `server.py`.
+If those variables are not set, optional external integrations will stay disabled.
 
 ## Notes for Reviewers
 
@@ -167,7 +169,6 @@ If those variables are not set, the current code falls back to hardcoded default
 - For a cleaner long-term setup, it would be worth adding:
   - a pinned Python `requirements.txt` or `pyproject.toml`
   - removal of committed generated artifacts
-  - secret cleanup for API keys stored in source code
 
 ## GitHub
 
